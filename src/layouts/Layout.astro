@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const siteUrl = Astro.site ? Astro.site.toString() : 'https://cinematic-story.netlify.app';
+const ogImage = new URL('/og.svg', siteUrl).toString();
+---
+
+<!doctype html>
+<html lang="en" class="bg-[#050505] antialiased scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#050505" />
+    
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={Astro.url} />
+    
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cinematic Scroll Story OpenGraph Image" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={Astro.url} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  </head>
+  <body class="font-sans text-gray-200 selection:bg-amber-500/30 selection:text-white">
+    <slot />
+    
+    <script>
+      /**
+       * Core class for orchestrating scroll-based cinematic reveals.
+       * Uses IntersectionObserver for performant execution without jank.
+       */
+      class CinematicEngine {
+        private observer: IntersectionObserver;
+        
+        constructor() {
+          this.observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('reveal-visible');
+                // Unobserve if you only want the animation to play once:
+                // this.observer.unobserve(entry.target);
+              } else {
+                // Re-hide elements when they leave the viewport to allow replaying
+                entry.target.classList.remove('reveal-visible');
+              }
+            });
+          }, {
+            root: null,
+            rootMargin: '0px 0px -10% 0px', // Trigger just before elements enter fully
+            threshold: 0.15 // 15% visibility required
+          });
+        }
+
+        public init() {
+          const elements = document.querySelectorAll('.reveal-hidden');
+          elements.forEach(el => this.observer.observe(el));
+          
+          // Parallax subtle effect initialization
+          this.initParallax();
+        }
+
+        private initParallax() {
+          // Simple performant vanilla JS parallax binding
+          document.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const hero = document.getElementById('hero-bg');
+            if (hero) {
+              // Smooth, subtle translate using 3d for GPU acceleration
+              hero.style.transform = `translate3d(0, ${scrolled * 0.4}px, 0)`;
+            }
+          }, { passive: true }); // passive flag for scrolling performance
+        }
+      }
+
+      // Boot up the engine when DOM is ready
+      document.addEventListener('DOMContentLoaded', () => {
+        const engine = new CinematicEngine();
+        engine.init();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { storyChapters } from '../data/story';
+---
+
+<Layout 
+  title="The Architecture of Motion | 20-Year Horizon" 
+  description="An immersive storytelling experience demonstrating the absolute pinnacle of static performance and layout architecture."
+>
+  <main class="relative w-full">
+    
+    <!-- Hero Section -->
+    <header class="relative h-[100svh] w-full flex flex-col items-center justify-center overflow-hidden">
+      <!-- Deep space gradient backdrop -->
+      <div id="hero-bg" class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#111] via-[#050505] to-[#020202] z-0 origin-center scale-110"></div>
+      
+      <!-- Architectural Grid overlay for texture -->
+      <div class="absolute inset-0 z-0 opacity-[0.07]" 
+           style="background-image: linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px); background-size: 60px 60px; transform: perspective(1000px) rotateX(75deg) scale(2); transform-origin: top;"></div>
+
+      <div class="relative z-10 text-center px-6 max-w-5xl mx-auto flex flex-col items-center">
+        <!-- Badge -->
+        <div class="reveal-hidden mb-8">
+          <span class="inline-flex items-center px-4 py-1.5 rounded-full border border-amber-500/20 bg-amber-500/5 backdrop-blur-md text-xs font-medium uppercase tracking-[0.3em] text-amber-500/90 shadow-[0_0_20px_rgba(212,175,55,0.1)]">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-3 animate-pulse"></span>
+            A Developer's Odyssey
+          </span>
+        </div>
+        
+        <!-- Main Title -->
+        <h1 class="reveal-hidden text-5xl md:text-9xl font-serif italic text-white text-glow mb-8 leading-[1.1] tracking-tight">
+          <span class="block tracking-anim">The Architecture</span>
+          <span class="block text-gray-500/80 mt-2 tracking-anim delay-100 text-5xl md:text-8xl">of Motion</span>
+        </h1>
+        
+        <!-- Subtitle -->
+        <p class="reveal-hidden text-lg md:text-2xl text-gray-400 max-w-3xl mx-auto font-light leading-relaxed mb-12">
+          Experience the pinnacle of static performance. No runtime bloat. No layout shifts. Just pure, unadulterated CSS mastery and rigorous semantic structure.
+        </p>
+        
+        <!-- Scroll indicator -->
+        <div class="reveal-hidden flex flex-col items-center space-y-4">
+          <span class="text-[10px] uppercase tracking-[0.4em] text-gray-600">Descend</span>
+          <div class="w-[1px] h-24 bg-gradient-to-b from-amber-500/80 via-white/20 to-transparent animate-pulse origin-top"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Story Chapters Section -->
+    <div class="relative z-10 bg-[#050505]">
+      {storyChapters.map((chapter, index) => (
+        <section 
+          id={chapter.id} 
+          class="relative min-h-[120vh] flex items-center py-32 overflow-hidden border-t border-white/[0.03] group"
+        >
+          <!-- Ambient Parallax Backdrop Element -->
+          <div 
+            class="absolute inset-0 z-0 pointer-events-none mix-blend-screen opacity-10 transition-opacity duration-1000 group-hover:opacity-30" 
+            set:html={chapter.bgGraphic} 
+          />
+          
+          <!-- Gradient Cinematic Overlay -->
+          <div class={`absolute inset-0 z-0 bg-gradient-to-b ${chapter.overlayColor} to-[#050505] opacity-20 transition-opacity duration-[2s]`}></div>
+
+          <!-- Content Container -->
+          <div class="relative z-10 w-full container mx-auto px-6 lg:px-12 flex flex-col">
+            <div class={`flex flex-col w-full max-w-3xl ${chapter.alignment === 'center' ? 'mx-auto items-center text-center' : chapter.alignment === 'right' ? 'ml-auto items-end text-right' : 'mr-auto items-start text-left'}`}>
+              
+              <!-- Chapter Metainfo -->
+              <div class="reveal-hidden mb-6 flex items-center space-x-4">
+                <span class="text-3xl font-serif text-white/20 italic">0{index + 1}</span>
+                <span class="h-[1px] w-12 bg-white/20"></span>
+                <span class="text-xs uppercase tracking-widest text-amber-500/80 font-medium">
+                  {chapter.subtitle}
+                </span>
+              </div>
+              
+              <!-- Chapter Title -->
+              <h2 class="reveal-hidden text-5xl md:text-7xl lg:text-8xl font-serif text-white mb-10 tracking-tight leading-none drop-shadow-2xl">
+                {chapter.title}
+              </h2>
+              
+              <!-- Chapter Body -->
+              <div class="reveal-hidden relative">
+                <!-- Decorative left border for left-aligned content -->
+                {chapter.alignment === 'left' && (
+                  <div class="absolute -left-6 top-2 bottom-2 w-[2px] bg-gradient-to-b from-white/30 to-transparent"></div>
+                )}
+                
+                <p class="text-xl md:text-2xl text-gray-400 font-light leading-relaxed md:leading-[1.8] drop-shadow-sm">
+                  {chapter.content}
+                </p>
+              </div>
+              
+              <!-- Next Chapter Hook Line -->
+              {index < storyChapters.length - 1 && (
+                <div class="reveal-hidden mt-20 w-[1px] h-32 bg-gradient-to-b from-white/20 to-transparent"></div>
+              )}
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <!-- Monumental Footer -->
+    <footer class="relative z-10 border-t border-white/5 bg-[#020202] py-24 px-6 overflow-hidden">
+      <!-- Glow effect -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-amber-500/50 to-transparent"></div>
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-[300px] bg-amber-500/10 blur-[120px] pointer-events-none rounded-full"></div>
+      
+      <div class="max-w-4xl mx-auto flex flex-col items-center justify-center text-center reveal-hidden">
+        <h2 class="text-4xl font-serif italic text-white mb-6">The Journey Continues</h2>
+        <p class="text-gray-500 font-light max-w-lg mb-12">
+          Every line of code is a legacy. Build for the future, respect the past.
+        </p>
+        
+        <div class="flex max-sm:flex-col items-center sm:space-x-6 text-xs uppercase tracking-widest text-gray-600">
+          <span>&copy; 2026 CodeSculptor</span>
+          <span class="w-1 h-1 rounded-full bg-gray-700"></span>
+          <a href="#" class="hover:text-white transition-colors duration-300">System Logs</a>
+          <span class="w-1 h-1 rounded-full bg-gray-700"></span>
+          <a href="#" class="hover:text-white transition-colors duration-300">Source</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</Layout>

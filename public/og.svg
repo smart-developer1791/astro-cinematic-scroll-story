@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111111" />
+      <stop offset="100%" stop-color="#020202" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#FFDF73" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  
+  <g transform="translate(100, 160)">
+    <text x="0" y="0" font-family="'Playfair Display', serif" font-size="100" font-style="italic" fill="#ffffff" font-weight="700">The Architecture</text>
+    <text x="0" y="110" font-family="'Playfair Display', serif" font-size="120" font-style="italic" fill="url(#gold)" font-weight="700">of Motion</text>
+    
+    <text x="0" y="220" font-family="'Inter', sans-serif" font-size="32" fill="#888888" font-weight="300" letter-spacing="2">A DEVELOPER's ODYSSEY • 20 YEARS OF CRAFT</text>
+  </g>
+  
+  <g transform="translate(950, 400)">
+    <circle cx="50" cy="50" r="120" fill="none" stroke="url(#gold)" stroke-width="4" stroke-opacity="0.3" stroke-dasharray="10,10"/>
+    <polygon points="50,-30 119,90 -19,90" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round" />
+  </g>
+  
+  <line x1="100" y1="500" x2="1100" y2="500" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+</svg>

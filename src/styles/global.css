@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cinematic-black: #050505;
+  --color-cinematic-gold: #D4AF37;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  }
+  
+  .backdrop-blur-ultra {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-cinematic-black);
+}
+
+body {
+  background-color: var(--color-cinematic-black);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Cinematic Reveal Engine */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(60px) scale(0.97);
+  transition: opacity 1.4s cubic-bezier(0.19, 1, 0.22, 1), transform 1.4s cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Staggered text letter spacing animation */
+.reveal-visible .tracking-anim {
+  animation: letterSpacingIn 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes letterSpacingIn {
+  from {
+    letter-spacing: -0.05em;
+    filter: blur(8px);
+  }
+  to {
+    letter-spacing: normal;
+    filter: blur(0);
+  }
+}
